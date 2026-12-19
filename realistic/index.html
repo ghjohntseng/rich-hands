@@ -212,6 +212,28 @@ body.club .combo b em{background:linear-gradient(180deg,#fff6d0 0%,#ffe08a 28%,#
 .neon{position:fixed;left:50%;top:40%;z-index:9;pointer-events:none;text-align:center;white-space:nowrap;font:700 clamp(40px,12.5vw,110px)/.92 var(--f);background:linear-gradient(180deg,#fff6d0 0%,#ffe08a 28%,#e9b23c 52%,#b47a1c 70%,#ffe9a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #5a3405) drop-shadow(0 0 24px rgba(255,190,60,.7))}
 .neon i{display:block;font-style:normal;font-size:.5em;background:linear-gradient(180deg,#fff6d0 0%,#ffe08a 28%,#e9b23c 52%,#b47a1c 70%,#ffe9a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 body.club .splash{display:none}
+/* NYC club look */
+body.club .clubbg{background:radial-gradient(80% 35% at 50% 100%,rgba(255,170,40,.28),transparent 70%),radial-gradient(60% 30% at 50% 0%,rgba(255,230,170,.16),transparent 70%),#040205}
+.led{position:absolute;inset:0;background:linear-gradient(115deg,#ffb300,#ff3d6e,#6a3cff,#00c8ff,#ffd24a,#ffb300);background-size:300% 300%;animation:ledmv 9s linear infinite;opacity:.32;
+ -webkit-mask-image:radial-gradient(circle,#000 0 1.3px,transparent 1.8px);-webkit-mask-size:7px 7px;mask-image:radial-gradient(circle,#000 0 1.3px,transparent 1.8px);mask-size:7px 7px}
+.led::after{content:"";position:absolute;inset:0;background:linear-gradient(#040205 0%,transparent 30%,transparent 55%,#040205 100%)}
+@keyframes ledmv{to{background-position:300% 0}}
+.lz.a{background:linear-gradient(rgba(255,205,90,.6),transparent 80%)}
+.lz.b{background:linear-gradient(rgba(255,255,255,.45),transparent 80%)}
+.lz.c{background:linear-gradient(rgba(255,150,40,.45),transparent 80%)}
+.lz.d{background:linear-gradient(rgba(255,90,140,.35),transparent 80%)}
+.pulse{background:radial-gradient(60% 50% at 50% 60%,rgba(255,190,70,.45),transparent 70%)}
+.ctot{left:50%;right:auto;transform:translateX(-50%);padding:10px 28px 8px;border-radius:14px;isolation:isolate;white-space:nowrap;min-width:220px}
+.ctot::before{content:"";position:absolute;inset:-9px;border-radius:20px;z-index:-2;box-shadow:0 0 22px rgba(255,180,50,.55);background:radial-gradient(circle,#fffbe0 0 2px,#ffc23d 2.7px,rgba(255,170,40,0) 4.6px) 0 0/13px 13px,linear-gradient(#3a2408,#1c1003);animation:chase .6s steps(2) infinite}
+.ctot::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:-1;background:linear-gradient(#170b02,#0a0501);box-shadow:inset 0 0 0 2px #8a5a12,inset 0 0 18px rgba(0,0,0,.8)}
+@keyframes chase{to{background-position:6.5px 0,0 0}}
+.spk{position:fixed;bottom:0;width:90px;height:140px;z-index:4;pointer-events:none}
+.spk.l{left:4px}.spk.r{right:4px}.spk.r .bt{transform:scaleX(-1) rotate(-14deg)}
+.spk .bt{position:absolute;left:24px;bottom:-4px;width:42px;transform:rotate(14deg);transform-origin:50% 100%;filter:drop-shadow(0 0 10px rgba(255,190,70,.5))}
+.spark{position:fixed;left:0;top:0;width:4px;height:4px;border-radius:50%;background:#fffbe6;box-shadow:0 0 8px 3px #ffb300,0 0 2px 1px #fff;pointer-events:none;z-index:4}
+.co2{position:fixed;bottom:-20px;width:46vw;height:90vh;z-index:6;pointer-events:none;background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,.35) 45%,transparent 72%);filter:blur(14px);transform-origin:50% 100%;opacity:0}
+.co2.l{left:-12vw}.co2.r{right:-12vw}
+
 
 @media(prefers-reduced-motion:reduce){.shake{animation:none}.toast{transition:none}body.fever .heat,body.fever .beam{animation:none}}
 </style>
@@ -247,7 +269,7 @@ body.club .splash{display:none}
   </section>
   <nav class="tabs" id="cells"></nav>
 </div>
-<div class="clubbg" aria-hidden="true"><div class="lz a"></div><div class="lz b"></div><div class="lz c"></div><div class="lz d"></div><div class="disco"></div><div class="pulse" id="pulse"></div></div><div class="heat" id="heat"></div><div class="fx" id="fx"></div><div class="flash" id="flash"></div><div class="strobe" id="strobe"></div><div class="cui"><button class="cx l" id="cexit">✕ 退出</button><button class="cx r" id="cden"></button><div class="ctot"><small>MAKE IT RAIN</small><b id="ctot">¥0</b></div><div class="chint" id="chint">往上刷 ↑ 撒钱</div></div>
+<div class="clubbg" aria-hidden="true"><div class="led"></div><div class="lz a"></div><div class="lz b"></div><div class="lz c"></div><div class="lz d"></div><div class="disco"></div><div class="pulse" id="pulse"></div></div><div class="heat" id="heat"></div><div class="fx" id="fx"></div><div class="flash" id="flash"></div><div class="strobe" id="strobe"></div><div class="cui"><button class="cx l" id="cexit">✕ 退出</button><button class="cx r" id="cden"></button><div class="ctot"><small>MAKE IT RAIN</small><b id="ctot">¥0</b></div><div class="chint" id="chint">往上刷 ↑ 撒钱</div><div class="spk l" id="spkl"><svg class="bt" viewBox="0 0 40 120"><path d="M15 2h10v8l3 22q9 8 9 22v60q0 4-4 4H7q-4 0-4-4V54q0-14 9-22l3-22z" fill="#0e1a12" stroke="#d9a531" stroke-width="1.5"/><path d="M14 2h12v26H14z" fill="#e8b23a"/><path d="M5 62h30v28H5z" fill="#f2e6c4"/><path d="M5 66h30M5 86h30" stroke="#b8862b" stroke-width="1"/><text x="20" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="7" fill="#7a5a14">RH</text></svg></div><div class="spk r" id="spkr"><svg class="bt" viewBox="0 0 40 120"><path d="M15 2h10v8l3 22q9 8 9 22v60q0 4-4 4H7q-4 0-4-4V54q0-14 9-22l3-22z" fill="#0e1a12" stroke="#d9a531" stroke-width="1.5"/><path d="M14 2h12v26H14z" fill="#e8b23a"/><path d="M5 62h30v28H5z" fill="#f2e6c4"/><path d="M5 66h30M5 86h30" stroke="#b8862b" stroke-width="1"/><text x="20" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="7" fill="#7a5a14">RH</text></svg></div></div>
 <div class="toast" id="toast"><div class="ck"><svg class="i" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg></div><div><small>成就解锁</small><b id="tn"></b></div></div>
 <div class="sheet cf" id="cf"><div class="dlg" role="dialog" aria-label="重新开始"><h3>重新开始？</h3><p>所有币种的金额、次数和已解锁的成就都会清零，清掉就找不回来了。</p><div class="row"><button id="cfno">取消</button><button class="close" id="cfyes">清零重来</button></div></div></div>
 <div class="sheet" id="sheet">
@@ -814,7 +836,7 @@ function playStep(s,t){
   if(s%4===2)mn(t,.12,[filt('highpass',7000,.7)],.22+en*.15);else if(s%2===1)mn(t,.03,[filt('highpass',9000,.7)],.08+en*.1);
   if(s%4===2||(en>.5&&s%4===3)){const bar=(s>>4)%4,f=[55,55,65.41,49][bar],o=actx.createOscillator(),lp=filt('lowpass',260+en*1400,6),b=actx.createGain();o.type='sawtooth';o.frequency.value=f;b.gain.setValueAtTime(.32,t);b.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(lp);lp.connect(b);b.connect(g);o.start(t);o.stop(t+.25)}
 }
-function setClub(){document.body.classList.toggle('club',!!S.club);if(S.club){stopAuto();ctotV={};renderCtot();renderCden();$('chint').style.opacity=1}else{$('cpile').innerHTML='';for(const q of parts)q.e.remove();parts.length=0}$('clubb').classList.toggle('on',!!S.club);renderHand();syncMusic();$('hint').textContent=S.club?'往上刷，一张一张撒出去':'往上滑钞票，或者按下面的大按钮';$('go').textContent=S.club?'撒钱':'数钱';$('rainb').textContent=S.club?'一把撒':'撒钱'}
+function setClub(){document.body.classList.toggle('club',!!S.club);syncSpark();if(S.club){stopAuto();ctotV={};renderCtot();renderCden();$('chint').style.opacity=1}else{$('cpile').innerHTML='';for(const q of parts)q.e.remove();parts.length=0}$('clubb').classList.toggle('on',!!S.club);renderHand();syncMusic();$('hint').textContent=S.club?'往上刷，一张一张撒出去':'往上滑钞票，或者按下面的大按钮';$('go').textContent=S.club?'撒钱':'数钱';$('rainb').textContent=S.club?'一把撒':'撒钱'}
 $('clubb').addEventListener('click',()=>{audio();S.club=!S.club;setClub();save();if(S.club)goFull()});
 function goFull(){try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!document.fullscreenElement){const r=f.call(d,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}}catch(e){}}
 function leaveFull(){try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}}
@@ -848,9 +870,24 @@ function landBill(p){
   while(cp.children.length>(rm?30:110))cp.firstChild.remove();
 }
 function strobe(k,gap){if(rm)return;const el=$('strobe');for(let j=0;j<k;j++)setTimeout(()=>el.animate([{opacity:.85},{opacity:0}],{duration:70}),j*gap)}
+
+// bottle-service sparklers + CO2
+let spkT=0;
+function sparkTick(){
+  if(!S.club||document.hidden||rm)return;
+  const n=3+Math.min(6,Math.floor(combo/8));
+  for(const id of ['spkl','spkr']){const b=$(id).querySelector('.bt');if(!b)continue;const r=b.getBoundingClientRect(),x0=id==='spkl'?r.left+r.width*.65:r.right-r.width*.65,y0=r.top+4;
+    for(let j=0;j<n;j++){const e=document.createElement('div');e.className='spark';fx.appendChild(e);
+      const a=-Math.PI/2+(Math.random()-.5)*.9+(id==='spkl'?.25:-.25),v=140+Math.random()*(200+combo*4),dx=Math.cos(a)*v,dy=Math.sin(a)*v;
+      e.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`,opacity:1},{transform:`translate(${x0+dx}px,${y0+dy}px) scale(.6)`,opacity:1,offset:.6},{transform:`translate(${x0+dx*1.2}px,${y0+dy+60}px) scale(.2)`,opacity:0}],{duration:600+Math.random()*400,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>e.remove()}}
+}
+function syncSpark(){clearInterval(spkT);spkT=S.club&&!rm?setInterval(sparkTick,70):0}
+function co2(tier){if(rm)return;for(const side of ['l','r']){const e=document.createElement('div');e.className='co2 '+side;document.body.appendChild(e);
+  e.animate([{transform:'scaleY(.1) scaleX(.5)',opacity:0},{transform:'scaleY(1) scaleX(1)',opacity:.9,offset:.25},{transform:'scaleY(1.1) scaleX(1.3)',opacity:0}],{duration:1400+tier*150,easing:'ease-out'}).onfinish=()=>e.remove()}
+  if(!S.mute&&actx){const t=actx.currentTime,src=actx.createBufferSource(),f=filt('bandpass',2500,.4),g=actx.createGain();src.buffer=noiseBuf;src.connect(f);f.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);src.start(t);src.stop(t+1.2)}}
 const NEON=['MAKE IT RAIN','钞能力','MONEY TALKS','BALLIN\'','富可敌国'];
 function clubPop(n,tier){
-  strobe(2+tier*2,90);
+  strobe(2+tier*2,90);co2(tier);
   const e=document.createElement('div');e.className='neon';e.innerHTML='<span></span><i></i>';
   e.firstChild.textContent=NEON[Math.min(tier,NEON.length)-1];e.lastChild.textContent='×'+n;document.body.appendChild(e);
   const T=(s,r=0)=>`translate(-50%,-50%) scale(${s}) rotate(${r}deg)`;
