@@ -182,7 +182,7 @@ body.club{background:#07020f}
 body.club .beam,body.club .floor,body.club .pile,body.club .hint{display:none}
 .hand{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:none;pointer-events:none}
 body.club .hand{display:block}
-.hand .bw{position:absolute;left:50%;bottom:22%;transform-origin:50% 100%}
+.hand .bw{position:absolute;left:50%;bottom:-8%;transform-origin:50% 100%}
 .hand .bw img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 .hand .bw.cn img{transform:translate(-50%,-50%);border-radius:50%}
 .hand svg.glove{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
@@ -763,7 +763,7 @@ function renderHand(){
   const W=pw*1.9,H=ph*1.2;h.style.width=W+'px';h.style.height=H+'px';
   let html='';const n=coin?1:9;
   for(let k=0;k<n;k++){const r=(k-(n-1)/2)*3.2;html+=`<div class="bw ${coin?'cn':''} ${k===n-1?'tp':''}" style="width:${pw}px;height:${ph}px;margin-left:${-pw/2}px;transform:rotate(${r}deg)"><img src="${src(S.cur,i)}" width="${coin?pw:bw}" height="${coin?ph:bh}" alt=""></div>`}
-  h.innerHTML=html+GLOVE.replace('class="glove"',`class="glove" width="${W*1.05}" height="${W*1.05*.8}"`);
+  h.innerHTML=html;
 }
 const parts=[];let raf=0,lastF=0;
 function throwBill(dx=0){
