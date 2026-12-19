@@ -329,40 +329,59 @@ const MOTIF={
   bridge:()=>'<path d="M0 34 H100 V58 H92 A12 14 0 0 0 68 58 H63 A13 17 0 0 0 37 58 H32 A12 14 0 0 0 8 58 H0Z"/><path d="M0 28 H100 V31 H0Z"/>'+Array.from({length:13},(_,i)=>`<rect x="${2+i*8}" y="28" width="1.6" height="6"/>`).join(''),
   fuji:p=>`<circle cx="80" cy="13" r="8" fill="none" stroke-width="1.6" stroke="currentColor"/><path d="M0 58 L36 19 Q50 11 64 19 L100 58Z"/><path d="M36 19 Q50 11 64 19 L71 27 L64 24 L58 30 L50 23 L42 30 L36 24 L29 27Z" fill="${p}"/>`
 };
+// Q-style bills: real-note colours and layouts, chunky outlines, cartoon mascots
+const RF="'Arial Rounded MT Bold','Varela Round','Nunito',ui-rounded,'Helvetica Neue',Arial,sans-serif",CF="'PingFang SC','Hiragino Sans GB','Hiragino Kaku Gothic ProN','Microsoft YaHei',sans-serif";
+const MASCOT={
+  panda:(i,a)=>`<g stroke="${i}" stroke-width="4" stroke-linejoin="round"><circle cx="24" cy="28" r="13" fill="${i}"/><circle cx="76" cy="28" r="13" fill="${i}"/><ellipse cx="50" cy="57" rx="39" ry="35" fill="#fff"/><ellipse cx="35" cy="55" rx="9" ry="12" fill="${i}" transform="rotate(35 35 55)"/><ellipse cx="65" cy="55" rx="9" ry="12" fill="${i}" transform="rotate(-35 65 55)"/></g><circle cx="37" cy="53" r="3.6" fill="#fff"/><circle cx="63" cy="53" r="3.6" fill="#fff"/><ellipse cx="50" cy="68" rx="6" ry="4" fill="${i}"/><path d="M44 76Q50 82 56 76" stroke="${i}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="71" r="6" fill="${a}" opacity=".6"/><circle cx="76" cy="71" r="6" fill="${a}" opacity=".6"/>`,
+  wig:(i,a)=>`<g stroke="${i}" stroke-width="3.5" stroke-linejoin="round"><path d="M10 104Q50 76 90 104Z" fill="${i}"/><path d="M40 85L50 102L60 85Q50 80 40 85Z" fill="#fff"/>${[[19,48],[16,63],[20,78],[81,48],[84,63],[80,78]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10.5" fill="#fff"/>`).join('')}<ellipse cx="50" cy="56" rx="26" ry="29" fill="#fff8ec"/><path d="M23 48Q24 18 50 18Q76 18 77 48Q70 33 50 33Q30 33 23 48Z" fill="#fff"/></g><circle cx="40" cy="57" r="3.8" fill="${i}"/><circle cx="60" cy="57" r="3.8" fill="${i}"/><circle cx="41.2" cy="55.8" r="1.2" fill="#fff"/><circle cx="61.2" cy="55.8" r="1.2" fill="#fff"/><circle cx="33" cy="67" r="5" fill="${a}" opacity=".55"/><circle cx="67" cy="67" r="5" fill="${a}" opacity=".55"/><path d="M43 70Q50 77 57 70" stroke="${i}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  cat:(i,a)=>`<g stroke="${i}" stroke-width="4" stroke-linejoin="round"><path d="M20 44L25 12L46 31Z" fill="#fff"/><path d="M80 44L75 12L54 31Z" fill="#fff"/><ellipse cx="50" cy="56" rx="37" ry="32" fill="#fff"/><ellipse cx="86" cy="38" rx="9" ry="13" fill="#fff"/></g><path d="M27 20L29 33L37 29Z M73 20L71 33L63 29Z" fill="${a}" opacity=".7"/><path d="M31 53Q37 46 43 53M57 53Q63 46 69 53" stroke="${i}" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M47 60h6l-3 3.5z" fill="${a}" stroke="${i}" stroke-width="1.5" stroke-linejoin="round"/><path d="M43 66Q46.5 70 50 66Q53.5 70 57 66" stroke="${i}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M14 58l14 2M14 66l14-1M86 58l-14 2M86 66l-14-1" stroke="${i}" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="66" r="5" fill="${a}" opacity=".55"/><circle cx="73" cy="66" r="5" fill="${a}" opacity=".55"/><path d="M20 84Q50 98 80 84" stroke="#d83a3a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="50" cy="92" r="6.5" fill="#f5c542" stroke="${i}" stroke-width="2.5"/>`,
+  arch:(i,a)=>`<g stroke="${i}" stroke-width="3.5" stroke-linejoin="round"><rect x="8" y="88" width="84" height="8" rx="2" fill="#fff"/><rect x="12" y="34" width="12" height="54" rx="2" fill="#fff"/><rect x="76" y="34" width="12" height="54" rx="2" fill="#fff"/><rect x="6" y="24" width="88" height="11" rx="3" fill="#fff"/><path d="M28 88V52A22 22 0 0 1 72 52V88Z" fill="${a}"/><path d="M36 88V55A14 14 0 0 1 64 55V88Z" fill="#fff" fill-opacity=".75"/><path d="M45 30h10l-2 8h-6z" fill="${a}"/></g><path d="M50 12l2.4 5 5.4.6-4 3.7 1.1 5.3L50 24l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="#f5c542" stroke="${i}" stroke-width="1.6" stroke-linejoin="round"/>`
+};
+const LAY={
+  CNY:{mas:'panda',por:[.77,.5,.36],wm:.1,badge:[.235,.24,'福'],iss:[.43,.24],num:[.41,.83,.4,.36],word:[.43,.43],cor:2,ser:[[.06,.93]]},
+  USD:{mas:'wig',por:[.5,.53,.31],seals:1,iss:[.5,.15],word:[.5,.935],cor:4,ser:[[.08,.37],[.69,.37]]},
+  EUR:{mas:'arch',por:[.34,.53,.34],stars:[.11,.27,.13],iss:[.74,.2],num:[.11,.86,.3,.15],word:[.74,.45],ghost:[.78,.84],ser:[[.58,.93]]},
+  JPY:{mas:'cat',por:[.77,.5,.36],wm:.1,iss:[.43,.22],num:[.38,.66,.32,.29],word:[.4,.85],cor:2,ser:[[.21,.36]]}
+};
 function billSVG(k,it){
-  const c=CUR[k],W=it.w,H=it.h,cn=c.serifCJK,sf="Georgia,'Times New Roman',serif",cf="'Songti SC','STSong','Noto Serif CJK SC','SimSun',serif";
-  const mx=W*.74,my=H*.53,mrx=H*.28,mry=H*.33;
+  const c=CUR[k],L=LAY[k],W=it.w,H=it.h,u=H/70,cn=!!c.serifCJK,I=it.i,A=it.a,P=it.p;
   const serial=()=>'LK'+String(Math.floor(Math.random()*1e8)).padStart(8,'0');
-  const big=Math.min(H*.36,W*.3/(it.face.length*.62));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W*4}" height="${H*4}">
-<defs><pattern id="l" width="1.1" height="1.1" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V1.1" stroke="${it.i}" stroke-width=".14" opacity=".16"/></pattern>
-<radialGradient id="w" cx=".72" cy=".5" r=".6"><stop offset="0" stop-color="${it.a}" stop-opacity=".45"/><stop offset="1" stop-color="${it.a}" stop-opacity="0"/></radialGradient>
-<clipPath id="m"><ellipse cx="${mx}" cy="${my}" rx="${mrx}" ry="${mry}"/></clipPath></defs>
-<rect width="${W}" height="${H}" fill="${it.p}"/><rect width="${W}" height="${H}" fill="url(#w)"/><rect width="${W}" height="${H}" fill="url(#l)"/>
-<g fill="none" stroke="${it.a}" stroke-width=".18" opacity=".7"><path d="${waves(3,W-3,5.2,1.1,11,5)}"/><path d="${waves(3,W-3,H-8,1.1,11,5,2)}"/></g>
-<path d="${rosette(W*.38,H*.5,H*.3,9,4,5.5)}" fill="none" stroke="${it.a}" stroke-width=".16" opacity=".75"/>
-<path d="${rosette(W*.38,H*.5,H*.17,7,3,4.2)}" fill="none" stroke="${it.i}" stroke-width=".12" opacity=".35"/>
-<ellipse cx="${W*.13}" cy="${H*.52}" rx="${W*.075}" ry="${H*.27}" fill="#fff" opacity=".5"/>
-<ellipse cx="${W*.13}" cy="${H*.52}" rx="${W*.075}" ry="${H*.27}" fill="none" stroke="${it.a}" stroke-width=".2" stroke-dasharray=".6 .5"/>
-<text x="${W*.13}" y="${H*.56}" text-anchor="middle" font-family="${sf}" font-size="${H*.12}" fill="${it.a}" opacity=".35">${it.face}</text>
-<ellipse cx="${mx}" cy="${my}" rx="${mrx+1.6}" ry="${mry+1.6}" fill="none" stroke="${it.i}" stroke-width=".5"/>
-<path d="${rosette(mx,my,mry+1.2,13,5,3.4,900)}" fill="none" stroke="${it.a}" stroke-width=".12" opacity=".8"/>
-<ellipse cx="${mx}" cy="${my}" rx="${mrx}" ry="${mry}" fill="${it.p}"/>
-<g clip-path="url(#m)"><path d="${waves(mx-mrx,mx+mrx,my-mry+2,1,6,18)}" fill="none" stroke="${it.a}" stroke-width=".14" opacity=".55"/>
-<g transform="translate(${R2(mx-mrx*.92)} ${R2(my-mry*.2)}) scale(${R2(mrx*1.84/100)})" fill="${it.i}" color="${it.i}" opacity=".85">${MOTIF[c.motif](it.p)}</g></g>
-<rect x="2.4" y="2.4" width="${W-4.8}" height="${H-4.8}" rx="1.5" fill="none" stroke="${it.i}" stroke-width=".55"/>
-<rect x="3.4" y="3.4" width="${W-6.8}" height="${H-6.8}" rx="1" fill="none" stroke="${it.i}" stroke-width=".18" opacity=".6"/>
-<line x1="${W*.56}" y1="2.4" x2="${W*.56}" y2="${H-2.4}" stroke="${it.i}" stroke-width=".7" stroke-dasharray="2.2 1.4" opacity=".45"/>
-<text x="${W*.375}" y="${H*.2}" text-anchor="middle" font-family="${cn?cf:sf}" font-weight="700" font-size="${cn?H*.095:H*.07}" letter-spacing="${cn?1.2:.4}"${cn?'':` textLength="${R2(W*.3)}" lengthAdjust="spacingAndGlyphs"`} fill="${it.i}">${c.issuer}</text>
-<text x="6" y="${H*.21}" font-family="${sf}" font-weight="700" font-size="${H*.11}" fill="${it.i}">${it.face}</text>
-<text x="${W-6}" y="${H-6}" text-anchor="end" font-family="${sf}" font-weight="700" font-size="${H*.11}" fill="${it.i}">${it.face}</text>
-<text x="${W*.39}" y="${H*.68}" text-anchor="middle" font-family="${sf}" font-weight="700" font-size="${big}" fill="${it.a}" stroke="${it.i}" stroke-width=".35">${it.face}</text>
-<text x="${W*.39}" y="${H*.84}" text-anchor="middle" font-family="${cn?cf:sf}" font-weight="700" font-size="${Math.min(H*.085,W*.3/(it.word.length*.75))}" letter-spacing="${cn?1.5:.6}" fill="${it.i}">${it.word}</text>
-<text x="${W*.24}" y="${H*.93}" font-family="ui-monospace,Menlo,monospace" font-size="${H*.065}" fill="#c0201a" letter-spacing=".3">${serial()}</text>
-<text x="${W*.97}" y="${H*.14}" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="${H*.065}" fill="#c0201a" letter-spacing=".3">${serial()}</text>
-<text x="${W*.5}" y="${H-3.6}" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="${it.i}" opacity=".6">娱乐道具 · 非货币 · PLAY MONEY</text>
-</svg>`;
+  const fit=(base,maxW,txt,ch=.62)=>Math.min(base,maxW/(String(txt).length*ch));
+  const T=(x,y,fs,txt,o={})=>`<text x="${R2(x)}" y="${R2(y)}" text-anchor="${o.an||'middle'}" font-family="${o.f||RF}" font-weight="${o.w||900}" font-size="${R2(fs)}"${o.ls?` letter-spacing="${o.ls}"`:''}${o.tl?` textLength="${R2(o.tl)}" lengthAdjust="spacingAndGlyphs"`:''} fill="${o.fill||I}"${o.st?` stroke="${o.st}" stroke-width="${R2(o.sw||u)}" stroke-linejoin="round" paint-order="stroke fill"`:''}${o.op?` opacity="${o.op}"`:''}>${txt}</text>`;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W*4}" height="${H*4}">
+<defs><pattern id="l" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V1.6" stroke="${I}" stroke-width=".22" opacity=".12"/></pattern>
+<clipPath id="bc"><rect x="${R2(1.2*u)}" y="${R2(1.2*u)}" width="${R2(W-2.4*u)}" height="${R2(H-2.4*u)}" rx="${R2(7*u)}"/></clipPath></defs>
+<rect x="${R2(1.2*u)}" y="${R2(1.2*u)}" width="${R2(W-2.4*u)}" height="${R2(H-2.4*u)}" rx="${R2(7*u)}" fill="${P}"/>
+<g clip-path="url(#bc)"><rect width="${W}" height="${H}" fill="url(#l)"/>
+<circle cx="${R2(W*.42)}" cy="${R2(H*.55)}" r="${R2(H*.42)}" fill="${A}" opacity=".16"/><circle cx="${R2(W*.95)}" cy="${R2(H*.05)}" r="${R2(H*.3)}" fill="${A}" opacity=".14"/><circle cx="${R2(W*.05)}" cy="${R2(H*.98)}" r="${R2(H*.25)}" fill="${A}" opacity=".14"/>
+<g fill="none" stroke="${A}" stroke-width="${R2(.55*u)}" opacity=".55"><path d="${waves(0,W,6*u,1.4*u,14*u,3)}"/><path d="${waves(0,W,H-9*u,1.4*u,14*u,3,2)}"/></g>
+<path d="${rosette(W*.42,H*.55,H*.3,9,4,5.5,540)}" fill="none" stroke="${A}" stroke-width="${R2(.3*u)}" opacity=".5"/></g>
+<rect x="${R2(1.2*u)}" y="${R2(1.2*u)}" width="${R2(W-2.4*u)}" height="${R2(H-2.4*u)}" rx="${R2(7*u)}" fill="none" stroke="${I}" stroke-width="${R2(2.2*u)}"/>
+<rect x="${R2(4.6*u)}" y="${R2(4.6*u)}" width="${R2(W-9.2*u)}" height="${R2(H-9.2*u)}" rx="${R2(4.5*u)}" fill="none" stroke="${A}" stroke-width="${R2(.8*u)}" stroke-dasharray="${R2(2*u)} ${R2(1.4*u)}"/>`;
+  if(L.wm){const x=W*L.wm;s+=`<ellipse cx="${R2(x)}" cy="${R2(H*.52)}" rx="${R2(W*.065)}" ry="${R2(H*.25)}" fill="#fff" opacity=".6" stroke="${A}" stroke-width="${R2(.5*u)}" stroke-dasharray="${R2(1*u)} ${R2(.8*u)}"/>`+T(x,H*.57,H*.12,it.face.length>3?'¤':it.face,{fill:A,op:.45,w:700})}
+  if(L.badge){const [bx,by,ch]=L.badge,r=H*.1;s+=`<circle cx="${R2(W*bx)}" cy="${R2(H*by)}" r="${R2(r)}" fill="${A}" stroke="${I}" stroke-width="${R2(1.2*u)}"/><circle cx="${R2(W*bx)}" cy="${R2(H*by)}" r="${R2(r*.72)}" fill="none" stroke="#fff" stroke-width="${R2(.5*u)}" stroke-dasharray="${R2(.8*u)} ${R2(.6*u)}"/>`+T(W*bx,H*by+r*.38,r*1.05,ch,{f:CF,fill:'#fff'})}
+  if(L.stars){const [sx,sy,sr]=L.stars;for(let j=0;j<12;j++){const a=j/12*Math.PI*2,x=W*sx+Math.cos(a)*H*sr,y=H*sy+Math.sin(a)*H*sr;s+=`<path transform="translate(${R2(x)} ${R2(y)}) scale(${R2(u*.55)})" d="M0-4l1.2 2.6 2.8.3-2.1 1.9.6 2.8L0 2.2-2.5 3.6l.6-2.8L-4-1.1l2.8-.3z" fill="#f5c542" stroke="${I}" stroke-width="1" stroke-linejoin="round"/>`}}
+  if(L.seals){for(const [sx,txt,fill] of [[.2,'L',I],[.8,'$',A]]){const x=W*sx,y=H*.58,r=H*.15;s+=`<circle cx="${R2(x)}" cy="${R2(y)}" r="${R2(r)}" fill="${fill}" stroke="${I}" stroke-width="${R2(1.2*u)}"/><circle cx="${R2(x)}" cy="${R2(y)}" r="${R2(r*.78)}" fill="none" stroke="#fff" stroke-width="${R2(.5*u)}" stroke-dasharray="${R2(.7*u)} ${R2(.6*u)}"/>`+T(x,y+r*.36,r*1.05,txt,{fill:'#fff'})}}
+  // portrait medallion with mascot
+  {const [px,py,pr]=L.por,x=W*px,y=H*py,r=H*pr;
+   s+=`<defs><clipPath id="pc"><circle cx="${R2(x)}" cy="${R2(y)}" r="${R2(r)}"/></clipPath></defs><circle cx="${R2(x)}" cy="${R2(y)}" r="${R2(r+2.2*u)}" fill="${A}" stroke="${I}" stroke-width="${R2(1.3*u)}"/><circle cx="${R2(x)}" cy="${R2(y)}" r="${R2(r+1.1*u)}" fill="none" stroke="#fff" stroke-width="${R2(.6*u)}" stroke-dasharray="${R2(1*u)} ${R2(.7*u)}"/><circle cx="${R2(x)}" cy="${R2(y)}" r="${R2(r)}" fill="${P}"/>
+<g clip-path="url(#pc)"><circle cx="${R2(x)}" cy="${R2(y)}" r="${R2(r)}" fill="${A}" opacity=".22"/><g transform="translate(${R2(x-r*.98)} ${R2(y-r*.92)}) scale(${R2(r*1.96/100)})">${MASCOT[L.mas](I,A)}</g></g><circle cx="${R2(x)}" cy="${R2(y)}" r="${R2(r)}" fill="none" stroke="${I}" stroke-width="${R2(1*u)}"/>`}
+  // issuer
+  {const [ix,iy]=L.iss;s+=cn?T(W*ix,H*iy,fit(H*.12,W*.36,c.issuer,1.05),c.issuer,{f:CF,ls:.8}):T(W*ix,H*iy,H*.075,c.issuer,{tl:k==='USD'?W*.5:W*.38,w:800})}
+  // big numeral
+  if(L.num){const [nx,ny,ns,nw]=L.num;s+=T(W*nx,H*ny,fit(H*ns,W*nw,it.face,.6),it.face,{fill:A,st:I,sw:1.6*u})}
+  if(L.ghost)s+=T(W*L.ghost[0],H*L.ghost[1],fit(H*.34,W*.32,it.face,.6),it.face,{fill:'#fff',st:A,sw:1.1*u,op:.9});
+  // word
+  {const [wx,wy]=L.word,wd=k==='USD'?it.word+' DOLLARS':it.word;
+   s+=k==='EUR'?T(W*wx,H*wy,H*.16,'EURO',{fill:I,ls:.6}):cn?T(W*wx,H*wy,fit(H*.11,W*.3,wd,1.1),wd,{f:CF,ls:1.2}):T(W*wx,H*wy,fit(H*.085,W*.5,wd,.66),wd,{w:800,ls:.4})}
+  // corner numerals
+  if(L.cor){const cs=fit(H*(L.cor===4?.17:.13),W*.16,it.face,.6),pos=L.cor===4?[[7,cs+5,'start'],[W-7,cs+5,'end'],[7,H-6,'start'],[W-7,H-6,'end']]:[[7.5*u,cs+5.5*u,'start'],[W-7.5*u,H-6.5*u,'end']];
+   for(const [x,y,an] of pos)s+=T(x,y,cs,it.face,{an,fill:'#fff',st:I,sw:1.1*u})}
+  for(const [sx,sy] of L.ser)s+=T(W*sx,H*sy,H*.062,serial(),{an:'start',f:'ui-monospace,Menlo,monospace',w:700,fill:'#d42a22',ls:.3});
+  s+=T(W*.5,H-2.9*u,1.8*u,'娱乐道具 · 非货币 · PLAY MONEY',{f:CF,w:600,op:.6});
+  return s+'</svg>';
 }
+
 function coinSVG(k,it){
   const m=M[it.m],bi=!!m.i,ink=m.t,inner=bi?m.i:m.c;
   const reed=Array.from({length:120},(_,i)=>{const a=i/120*Math.PI*2;return `M${R2(50+46.6*Math.cos(a))} ${R2(50+46.6*Math.sin(a))}L${R2(50+49.4*Math.cos(a))} ${R2(50+49.4*Math.sin(a))}`}).join('');
@@ -380,10 +399,11 @@ function coinSVG(k,it){
 ${bi?`<circle cx="50" cy="50" r="31" fill="url(#n)"/><circle cx="50" cy="50" r="31" fill="none" stroke="${inner[1]}" stroke-width="1" opacity=".6"/>`:''}
 <g fill="${ink}" opacity=".35">${bi?'':dots}</g>
 <g fill="${ink}" opacity=".13">${pet}</g>
-<text x="50.6" y="${R2(55+fs*.32)}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="${fs}" fill="#fff" opacity=".55">${it.face}</text>
-<text x="50" y="${R2(54.4+fs*.32)}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="${fs}" fill="${ink}" opacity=".85">${it.face}</text>
-<text x="50" y="${bi?76:80}" text-anchor="middle" font-family="'Songti SC','STSong','Noto Serif CJK SC',Georgia,serif" font-weight="700" font-size="9" fill="${ink}" opacity=".75">${it.unit}</text>
+<text x="50" y="${R2(53+fs*.34)}" text-anchor="middle" font-family="${RF}" font-weight="900" font-size="${fs}" fill="#fff" stroke="${ink}" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke fill">${it.face}</text>
+<text x="50" y="${bi?78:81}" text-anchor="middle" font-family="${CF}" font-weight="900" font-size="10" fill="${ink}">${it.unit}</text>
 <circle cx="50" cy="50" r="49.5" fill="url(#s)"/>
+<ellipse cx="31" cy="25" rx="11" ry="5" transform="rotate(-35 31 25)" fill="#fff" opacity=".75"/><circle cx="20" cy="38" r="2.6" fill="#fff" opacity=".75"/>
+<circle cx="50" cy="50" r="47.6" fill="none" stroke="${ink}" stroke-width="3.6"/>
 </svg>`;
 }
 const art=new Map();
