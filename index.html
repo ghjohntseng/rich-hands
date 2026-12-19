@@ -196,22 +196,21 @@ body.club .hud,body.club .rail,body.club .score,body.club .ctl,body.club .tabs,b
 body.club .main{margin:0}
 .cui{display:none}
 body.club .cui{display:block}
-.cx{position:fixed;z-index:8;top:max(12px,env(safe-area-inset-top));height:36px;padding:0 14px;border-radius:18px;border:1.5px solid rgba(255,255,255,.35);background:rgba(10,2,25,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 14px/33px var(--f);cursor:pointer}
+.cx{position:fixed;z-index:8;top:max(12px,env(safe-area-inset-top));height:36px;padding:0 14px;border-radius:18px;border:1.5px solid rgba(255,217,102,.7);background:rgba(10,2,25,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#ffe08a;font:700 14px/33px var(--f);cursor:pointer}
 .cx.l{left:12px}.cx.r{right:12px}
 .ctot{position:fixed;z-index:6;left:0;right:0;top:calc(max(12px,env(safe-area-inset-top)) + 52px);text-align:center;pointer-events:none}
-.ctot small{display:block;font:700 13px var(--f);letter-spacing:.35em;color:#7ff3ff;text-shadow:0 0 8px #20e3ff,0 0 18px #20e3ff}
-.ctot b{display:block;font:700 clamp(44px,13vw,72px)/1.05 var(--f);color:#fff;text-shadow:0 0 6px #fff,0 0 14px #ff3bd8,0 0 32px #ff3bd8,0 0 60px #ff3bd8}
-.chint{position:fixed;z-index:6;left:0;right:0;top:30%;text-align:center;font:700 18px var(--f);color:#fff;text-shadow:0 0 10px #ff3bd8;pointer-events:none;animation:bob 1.2s ease-in-out infinite;transition:opacity .4s}
+.ctot small{display:block;font:700 13px var(--f);letter-spacing:.45em;color:#ffe08a;text-shadow:0 0 8px rgba(255,190,60,.7)}
+.ctot b{display:inline-block;font:700 clamp(48px,14vw,80px)/1.05 var(--f);background:linear-gradient(180deg,#fff6d0 0%,#ffe08a 28%,#e9b23c 52%,#b47a1c 70%,#ffe9a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #5a3405) drop-shadow(0 0 18px rgba(255,190,60,.55))}
+.chint{position:fixed;z-index:6;left:0;right:0;top:30%;text-align:center;font:700 18px var(--f);color:#ffe08a;text-shadow:0 0 10px rgba(255,180,40,.8),0 2px 0 #5a3405;pointer-events:none;animation:bob 1.2s ease-in-out infinite;transition:opacity .4s}
 @keyframes bob{50%{transform:translateY(-10px)}}
 .cpile{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .cpile img{position:absolute;top:0;left:0;filter:brightness(.85)}
 body.club .combo{top:calc(max(12px,env(safe-area-inset-top)) + 150px)}
-body.club .combo b{color:#fff;-webkit-text-stroke:0;text-shadow:0 0 8px #fff,0 0 20px #20e3ff,0 0 44px #20e3ff}
-body.club .combo b em,body.club .combo #ce{color:#7ff3ff}
+body.club .combo b{-webkit-text-stroke:0;text-shadow:none;background:linear-gradient(180deg,#fff6d0 0%,#ffe08a 28%,#e9b23c 52%,#b47a1c 70%,#ffe9a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #5a3405) drop-shadow(0 0 14px rgba(255,190,60,.6))}
+body.club .combo b em{background:linear-gradient(180deg,#fff6d0 0%,#ffe08a 28%,#e9b23c 52%,#b47a1c 70%,#ffe9a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}body.club .combo #ce{color:#ffe08a}body.club .combo .lvl{background:#ffd966}body.club .combo .t i{background:#ffd966}
 .strobe{position:fixed;inset:0;z-index:7;pointer-events:none;background:#fff;opacity:0;mix-blend-mode:overlay}
-.neon{position:fixed;left:50%;top:40%;z-index:9;pointer-events:none;text-align:center;white-space:nowrap;font:700 clamp(40px,12.5vw,110px)/.92 var(--f);color:#fff;
- text-shadow:0 0 6px #fff,0 0 16px #ff3bd8,0 0 36px #ff3bd8,0 0 70px #ff3bd8,0 0 110px #ff3bd8}
-.neon i{display:block;font-style:normal;font-size:.5em;color:#fff;text-shadow:0 0 6px #fff,0 0 16px #20e3ff,0 0 36px #20e3ff,0 0 70px #20e3ff}
+.neon{position:fixed;left:50%;top:40%;z-index:9;pointer-events:none;text-align:center;white-space:nowrap;font:700 clamp(40px,12.5vw,110px)/.92 var(--f);background:linear-gradient(180deg,#fff6d0 0%,#ffe08a 28%,#e9b23c 52%,#b47a1c 70%,#ffe9a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #5a3405) drop-shadow(0 0 24px rgba(255,190,60,.7))}
+.neon i{display:block;font-style:normal;font-size:.5em;background:linear-gradient(180deg,#fff6d0 0%,#ffe08a 28%,#e9b23c 52%,#b47a1c 70%,#ffe9a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 body.club .splash{display:none}
 
 @media(prefers-reduced-motion:reduce){.shake{animation:none}.toast{transition:none}body.fever .heat,body.fever .beam{animation:none}}
