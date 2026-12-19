@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Rich Hands</title>
-<meta name="claude:search" content="Rich Hands 是一个解压数钱手游：向上滑动钞票或按金色大按钮来数钱，可切换人民币、美元、欧元、日元和不同面额，每种钱的材质有不同的声效。连击有狂热模式、爆金币和大号数字特效，关卡牌显示下一个成就还差多少钱。深紫色底配金色和青色的成熟手游界面，带顶部资源栏、左右图标栏和底部面额栏，类似敲木鱼的减压点击小游戏。">
+<meta name="claude:search" content="Rich Hands 是一个解压数钱手游：向上滑动钞票或按金色大按钮来数钱，可切换人民币、美元、欧元、日元和不同面额，每种钱的材质有不同的声效。连击有狂热模式、爆金币和大号数字特效，关卡牌显示下一个成就还差多少钱。深紫色底配金色和青色的成熟手游界面，带顶部资源栏、左右图标栏和底部面额栏，还有霓虹灯光和鼓点的夜店模式，可以手攥一沓钱往空中撒，类似敲木鱼的减压点击小游戏。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&display=swap" rel="stylesheet">
@@ -162,6 +162,34 @@ body.fever .heat{animation:pulse .5s ease-in-out infinite alternate}
 .dlg{width:min(320px,86vw);background:var(--bg1);border:var(--bd);border-radius:var(--r3);padding:var(--s3) var(--s2) var(--s2);text-align:center;box-shadow:var(--drop),0 20px 50px rgba(0,0,0,.7)}
 .dlg h3{margin:0;font:700 24px var(--f);color:var(--gold2)}
 .dlg p{color:var(--mut);font-size:14px;margin:var(--s1) 0 0}
+
+/* club mode */
+.clubbg{position:fixed;inset:0;z-index:-1;display:none;overflow:hidden;background:radial-gradient(70% 40% at 50% 100%,rgba(255,43,214,.35),transparent 70%),radial-gradient(60% 40% at 50% 0%,rgba(80,40,200,.35),transparent 70%),#07020f}
+body.club .clubbg{display:block}
+body.club{background:#07020f}
+.lz{position:absolute;top:-10%;width:22vmax;height:140vh;transform-origin:50% 0;filter:blur(1px);mix-blend-mode:screen}
+.lz.a{left:2%;background:linear-gradient(rgba(255,43,214,.55),transparent 80%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:swA 3.2s ease-in-out infinite alternate}
+.lz.b{right:2%;background:linear-gradient(rgba(32,227,255,.5),transparent 80%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:swB 2.6s ease-in-out infinite alternate}
+.lz.c{left:30%;background:linear-gradient(rgba(140,80,255,.45),transparent 80%);clip-path:polygon(47% 0,53% 0,90% 100%,10% 100%);animation:swB 4.1s ease-in-out infinite alternate}
+.lz.d{right:28%;background:linear-gradient(rgba(255,200,60,.4),transparent 80%);clip-path:polygon(47% 0,53% 0,90% 100%,10% 100%);animation:swA 3.7s ease-in-out infinite alternate}
+@keyframes swA{from{transform:rotate(-38deg)}to{transform:rotate(22deg)}}
+@keyframes swB{from{transform:rotate(36deg)}to{transform:rotate(-24deg)}}
+.disco{position:absolute;left:50%;top:-34px;width:96px;height:96px;margin-left:-48px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),transparent 30%),repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 9px),repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 1px,transparent 1px 9px),radial-gradient(circle,#d9d4ff,#6a62a8);
+ box-shadow:0 0 40px rgba(200,180,255,.6);animation:spinb 6s linear infinite}
+@keyframes spinb{to{background-position:0 0,0 90px,90px 0,0 0}}
+.pulse{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 60%,rgba(255,43,214,.5),transparent 70%);opacity:0}
+body.club .beam,body.club .floor,body.club .pile,body.club .hint{display:none}
+.hand{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:none;pointer-events:none}
+body.club .hand{display:block}
+.hand .bw{position:absolute;left:50%;bottom:22%;transform-origin:50% 100%}
+.hand .bw img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.hand .bw.cn img{transform:translate(-50%,-50%);border-radius:50%}
+.hand svg.glove{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.fx{perspective:900px}
+.bdg.club.on .o{background:radial-gradient(circle at 35% 30%,#ff8ef0,#c21aa8);color:#fff;border-color:#ff9cf2;box-shadow:var(--drop),0 0 18px rgba(255,43,214,.7)}
+body.club .go{background:linear-gradient(#ff9cf2 0%,#ff3bd8 50%,#b5139c 100%);color:#fff;text-shadow:0 2px 0 rgba(90,0,70,.6);box-shadow:inset 0 4px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(90,0,70,.35),0 5px 0 #6d0a5e,0 10px 18px rgba(0,0,0,.45)}
+@media(prefers-reduced-motion:reduce){.lz,.disco{animation:none}}
 @media(prefers-reduced-motion:reduce){.shake{animation:none}.toast{transition:none}body.fever .heat,body.fever .beam{animation:none}}
 </style>
 </head>
@@ -176,7 +204,7 @@ body.fever .heat{animation:pulse .5s ease-in-out infinite alternate}
   <main class="main">
     <section class="stage" id="stage" aria-label="数钱区：向上滑动或点击数钱">
       <div class="beam"></div><div class="floor" id="floor"></div>
-      <div class="pile" id="pile"></div>
+      <div class="pile" id="pile"></div><div class="hand" id="hand"></div>
       <div class="hint" id="hint">往上滑钞票，或者按下面的大按钮</div>
     </section>
     <div class="score"><div class="lab" id="lcur">人民币 · 已数</div><div class="total stroke" id="tot">¥0</div></div>
@@ -184,6 +212,7 @@ body.fever .heat{animation:pulse .5s ease-in-out infinite alternate}
     <nav class="rail l">
       <button class="bdg" id="trophy" aria-label="成就"><span class="o"><svg class="i" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg><span class="dot" id="achn"></span></span>成就</button>
       <button class="bdg" id="snd" aria-label="声音"><span class="o"><svg class="i" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4V5.5l-4.5 4z"/><path class="wav" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="sl">声音</span></button>
+      <button class="bdg club" id="clubb" aria-label="夜店模式"><span class="o"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>夜店</button>
       <button class="bdg" id="rst" aria-label="重新开始"><span class="o"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4v4.5h4.5"/></svg></span>重来</button>
     </nav>
     <nav class="rail r" id="curs"></nav>
@@ -195,7 +224,7 @@ body.fever .heat{animation:pulse .5s ease-in-out infinite alternate}
   </section>
   <nav class="tabs" id="cells"></nav>
 </div>
-<div class="heat" id="heat"></div><div class="fx" id="fx"></div><div class="flash" id="flash"></div>
+<div class="clubbg" aria-hidden="true"><div class="lz a"></div><div class="lz b"></div><div class="lz c"></div><div class="lz d"></div><div class="disco"></div><div class="pulse" id="pulse"></div></div><div class="heat" id="heat"></div><div class="fx" id="fx"></div><div class="flash" id="flash"></div>
 <div class="toast" id="toast"><div class="ck"><svg class="i" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg></div><div><small>成就解锁</small><b id="tn"></b></div></div>
 <div class="sheet cf" id="cf"><div class="dlg" role="dialog" aria-label="重新开始"><h3>重新开始？</h3><p>所有币种的金额、次数和已解锁的成就都会清零，清掉就找不回来了。</p><div class="row"><button id="cfno">取消</button><button class="close" id="cfyes">清零重来</button></div></div></div>
 <div class="sheet" id="sheet">
@@ -361,6 +390,7 @@ function audio(){
     noiseBuf=actx.createBuffer(1,actx.sampleRate,actx.sampleRate);
     const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   }catch(e){actx=null}
+  if(actx)setTimeout(syncMusic,0);
   return actx;
 }
 function filt(type,f,q=1){const b=actx.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;return b}
@@ -442,6 +472,7 @@ function renderPile(){
   pile.innerHTML=h;
   for(let u=1;u<=4;u++){const e=pile.querySelector('.u'+u);e.style.transform=`translate(-50%,calc(-50% + ${u*(it.type==='bill'?3:5)}px)) rotate(${(u%2?-1:1)*u*.7}deg)`}
   top().style.transform=base;flown=[];
+  renderHand();
   const [,ih]=size(it);$('floor').style.top=(sh*.67+ih/2+6)+'px';
 }
 const top=()=>pile.querySelector('.top');
@@ -486,7 +517,7 @@ function count(dx=0){
     else{coinFlick(M[it.m],it.d,pitch);setTimeout(()=>actx&&coinLand(M[it.m],it.d),230)}
   }
   try{navigator.vibrate&&navigator.vibrate(it.type==='bill'?6:10)}catch(e){}
-  fly(it,dx);floatTxt(it);renderTotal();showCombo();
+  S.club?throwBill(dx):fly(it,dx);floatTxt(it);renderTotal();showCombo();
   if(!rm){const r=stage.getBoundingClientRect();setTimeout(()=>glints(r.left+r.width/2,r.top+50,3+Math.min(6,Math.floor(combo/10)),60),220)}
   const tier=combo>=200&&combo%100===0?TIERS.length:TIERS.findIndex(t=>t[0]===combo)+1;
   if(tier>0)celebrate(combo,tier);
@@ -637,7 +668,7 @@ addEventListener('keydown',e=>{
 });
 $('curs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cur=b.dataset.k;combo=0;renderAll();save()});
 $('cells').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickDen(+b.dataset.i)});
-function setMute(){$('snd').querySelector('.wav').style.display=S.mute?'none':'';$('snd').setAttribute('aria-pressed',String(!S.mute));$('snd').querySelector('.sl').textContent=S.mute?'静音':'声音'}
+function setMute(){syncMusic();$('snd').querySelector('.wav').style.display=S.mute?'none':'';$('snd').setAttribute('aria-pressed',String(!S.mute));$('snd').querySelector('.sl').textContent=S.mute?'静音':'声音'}
 $('snd').addEventListener('click',()=>{S.mute=!S.mute;setMute();save();if(!S.mute&&audio())chime()});
 const CK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function openSheet(){
@@ -667,10 +698,71 @@ $('go').addEventListener('click',()=>{audio();count()});
 let autoT=0;
 function stopAuto(){clearInterval(autoT);autoT=0;$('auto').classList.remove('on');$('auto').textContent='自动数钱'}
 $('auto').addEventListener('click',()=>{audio();if(autoT){stopAuto();return}$('auto').classList.add('on');$('auto').textContent='停止自动';autoT=setInterval(()=>{if(!document.hidden)count((Math.random()-.5)*80)},170)});
-$('rainb').addEventListener('click',()=>{if(!S.mute&&audio())kaching(1);rain(rm?6:36);if(!rm)glints(innerWidth/2,innerHeight*.35,24,innerWidth*.45)});
+$('rainb').addEventListener('click',()=>{if(S.club){audio();for(let j=0;j<24;j++)setTimeout(()=>{throwBill((Math.random()-.5)*300);if(!S.mute&&actx)paperFlick(cur().paper,1+Math.random()*.2)},j*45);return}if(!S.mute&&audio())kaching(1);rain(rm?6:36);if(!rm)glints(innerWidth/2,innerHeight*.35,24,innerWidth*.45)});
+
+// ---------- club mode ----------
+const GLOVE=`<svg class="glove" viewBox="0 0 200 160"><defs><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#a8701c"/><stop offset=".45" stop-color="#ffe08a"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs>
+<g stroke="#26145e" stroke-width="4" stroke-linejoin="round">
+<rect x="58" y="122" width="84" height="34" rx="8" fill="url(#gd)"/>
+<rect x="46" y="38" width="118" height="28" rx="14" fill="#fff"/><rect x="40" y="62" width="126" height="28" rx="14" fill="#fff"/>
+<rect x="42" y="86" width="122" height="28" rx="14" fill="#fff"/><rect x="50" y="108" width="106" height="24" rx="12" fill="#fff"/>
+<rect x="128" y="62" width="12" height="28" fill="url(#gd)" stroke-width="3"/>
+<rect x="-15" y="-52" width="30" height="76" rx="15" fill="#fff" transform="translate(54 92) rotate(24)"/></g>
+<path d="M150 46q6 6 6 14M152 72q5 6 5 12" stroke="#d6d0ea" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+function renderHand(){
+  const h=$('hand');if(!S.club){h.innerHTML='';return}
+  const sw=stage.clientWidth,sh=stage.clientHeight,it=item(),i=S.den[S.cur],coin=it.type==='coin';
+  let bw,bh,pw,ph;
+  if(coin){pw=ph=Math.min(sw*.32,130)}else{bh=Math.min(sw*.36,sh*.26,130);bw=bh*it.w/it.h;pw=bh;ph=bw}
+  const W=pw*1.5,H=ph*1.25;h.style.width=W+'px';h.style.height=H+'px';
+  let html='';const n=coin?1:6;
+  for(let k=0;k<n;k++){const r=(k-(n-1)/2)*2.4;html+=`<div class="bw ${coin?'cn':''} ${k===n-1?'tp':''}" style="width:${pw}px;height:${ph}px;margin-left:${-pw/2}px;transform:rotate(${r}deg)"><img src="${src(S.cur,i)}" width="${coin?pw:bw}" height="${coin?ph:bh}" alt=""></div>`}
+  h.innerHTML=html+GLOVE.replace('class="glove"',`class="glove" width="${W*.95}" height="${W*.95*.8}"`);
+}
+const parts=[];let raf=0,lastF=0;
+function throwBill(dx=0){
+  const it=item(),i=S.den[S.cur],h=$('hand');if(!h.firstChild)renderHand();
+  const tp=h.querySelector('.tp');if(tp)tp.animate([{transform:tp.style.transform},{transform:'rotate(14deg) translateY(-12px)'},{transform:tp.style.transform}],{duration:140});
+  const r=h.getBoundingClientRect(),coin=it.type==='coin';
+  const w=coin?44:Math.min(150,innerWidth*.36),hh=coin?44:w*it.h/it.w;
+  const e=document.createElement('img');e.src=src(S.cur,i);e.width=w;e.height=hh;e.alt='';e.style.borderRadius=coin?'50%':'4px';fx.appendChild(e);
+  parts.push({e,w,h:hh,x:r.left+r.width/2+(Math.random()-.5)*20,y:r.top+r.height*.25,vx:(Math.random()-.5)*260+dx*1.5,vy:-(innerHeight*(1.05+Math.random()*.45)),
+    rz:(Math.random()-.5)*40,rv:(Math.random()-.5)*(coin?900:260),ph:Math.random()*6.28,fq:2.5+Math.random()*2,vt:90+Math.random()*80,sw:30+Math.random()*50,t:0,coin});
+  while(parts.length>(rm?20:70)){parts.shift().e.remove()}
+  if(!raf){lastF=performance.now();raf=requestAnimationFrame(step)}
+}
+function step(now){
+  const dt=Math.min(.05,(now-lastF)/1000);lastF=now;const H=innerHeight;
+  for(let j=parts.length-1;j>=0;j--){
+    const p=parts[j];p.t+=dt;
+    if(p.vy<0){p.vy+=1500*dt;p.vx*=1-.8*dt}else{p.vy+=(p.vt-p.vy)*Math.min(1,dt*2.5);p.vx+=Math.sin(p.t*p.fq+p.ph)*p.sw*dt*3;p.vx*=1-1.5*dt}
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.rz+=p.rv*dt;
+    const fl=p.coin?`rotateY(${p.t*720}deg)`:`rotateX(${Math.sin(p.t*p.fq*1.3+p.ph)*65}deg) rotateY(${Math.cos(p.t*p.fq+p.ph)*35}deg)`;
+    p.e.style.transform=`translate3d(${p.x-p.w/2}px,${p.y-p.h/2}px,0) rotate(${p.rz}deg) ${fl}`;
+    if(p.y>H+p.h){p.e.remove();parts.splice(j,1)}
+  }
+  raf=parts.length?requestAnimationFrame(step):0;
+}
+// club music: 124 bpm, four on the floor
+const mus={on:false,next:0,step:0,timer:0,g:null};
+function syncMusic(){if(S.club&&!S.mute&&actx)startMusic();else stopMusic()}
+function startMusic(){if(mus.on)return;mus.on=true;mus.g=actx.createGain();mus.g.gain.value=.55;mus.g.connect(master);mus.next=actx.currentTime+.05;mus.step=0;mus.timer=setInterval(sched,25)}
+function stopMusic(){if(!mus.on)return;mus.on=false;clearInterval(mus.timer);const g=mus.g;if(g&&actx){g.gain.setTargetAtTime(0,actx.currentTime,.05);setTimeout(()=>g.disconnect(),400)}}
+function sched(){const sx=60/124/4;while(mus.next<actx.currentTime+.12){playStep(mus.step,mus.next);mus.next+=sx;mus.step=(mus.step+1)%64}}
+function mn(t,dur,filters,peak){const src=actx.createBufferSource();src.buffer=noiseBuf;let n=src;for(const f of filters){n.connect(f);n=f}const g=actx.createGain();g.gain.setValueAtTime(peak,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(g);g.connect(mus.g);src.start(t,Math.random()*.5);src.stop(t+dur+.02)}
+function playStep(s,t){
+  const en=Math.min(1,combo/50),g=mus.g;
+  if(s%4===0){const o=actx.createOscillator(),k=actx.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);k.gain.setValueAtTime(1,t);k.gain.exponentialRampToValueAtTime(.0001,t+.38);o.connect(k);k.connect(g);o.start(t);o.stop(t+.4);
+    setTimeout(()=>{if(!mus.on||rm)return;$('pulse').animate([{opacity:.35+en*.6},{opacity:0}],{duration:320,easing:'ease-out'})},Math.max(0,(t-actx.currentTime)*1000))}
+  if(s%8===4)mn(t,.18,[filt('bandpass',1500,.9)],.5);
+  if(s%4===2)mn(t,.12,[filt('highpass',7000,.7)],.22+en*.15);else if(s%2===1)mn(t,.03,[filt('highpass',9000,.7)],.08+en*.1);
+  if(s%4===2||(en>.5&&s%4===3)){const bar=(s>>4)%4,f=[55,55,65.41,49][bar],o=actx.createOscillator(),lp=filt('lowpass',260+en*1400,6),b=actx.createGain();o.type='sawtooth';o.frequency.value=f;b.gain.setValueAtTime(.32,t);b.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(lp);lp.connect(b);b.connect(g);o.start(t);o.stop(t+.25)}
+}
+function setClub(){document.body.classList.toggle('club',!!S.club);$('clubb').classList.toggle('on',!!S.club);renderHand();syncMusic();$('hint').textContent=S.club?'往上刷，一张一张撒出去':'往上滑钞票，或者按下面的大按钮';$('go').textContent=S.club?'撒钱':'数钱';$('rainb').textContent=S.club?'一把撒':'撒钱'}
+$('clubb').addEventListener('click',()=>{audio();S.club=!S.club;setClub();save()});
 const ro=new ResizeObserver(()=>renderPile());
 function start(d){
-  load(d||{});setMute();renderAll();
+  load(d||{});setMute();renderAll();setClub();
   if(S.bills+S.coins>2)$('hint').style.opacity=0;
   ro.observe(stage);
   window.claude?.hot?.snapshot?.(()=>({S}));
