@@ -201,7 +201,7 @@ body.club .cui{display:block}
 .ctot{position:fixed;z-index:6;left:0;right:0;top:calc(max(12px,env(safe-area-inset-top)) + 52px);text-align:center;pointer-events:none}
 .ctot small{display:block;font:700 13px var(--f);letter-spacing:.35em;color:#7ff3ff;text-shadow:0 0 8px #20e3ff,0 0 18px #20e3ff}
 .ctot b{display:block;font:700 clamp(44px,13vw,72px)/1.05 var(--f);color:#fff;text-shadow:0 0 6px #fff,0 0 14px #ff3bd8,0 0 32px #ff3bd8,0 0 60px #ff3bd8}
-.chint{position:fixed;z-index:6;left:0;right:0;bottom:calc(46vh);text-align:center;font:700 18px var(--f);color:#fff;text-shadow:0 0 10px #ff3bd8;pointer-events:none;animation:bob 1.2s ease-in-out infinite;transition:opacity .4s}
+.chint{position:fixed;z-index:6;left:0;right:0;top:30%;text-align:center;font:700 18px var(--f);color:#fff;text-shadow:0 0 10px #ff3bd8;pointer-events:none;animation:bob 1.2s ease-in-out infinite;transition:opacity .4s}
 @keyframes bob{50%{transform:translateY(-10px)}}
 .cpile{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .cpile img{position:absolute;top:0;left:0;filter:brightness(.85)}
@@ -759,18 +759,18 @@ function renderHand(){
   const h=$('hand');if(!S.club){h.innerHTML='';return}
   const sw=stage.clientWidth,sh=stage.clientHeight,it=item(),i=S.den[S.cur],coin=it.type==='coin';
   let bw,bh,pw,ph;
-  if(coin){pw=ph=Math.min(sw*.32,130)}else{bh=Math.min(sw*.36,sh*.26,130);bw=bh*it.w/it.h;pw=bh;ph=bw}
-  const W=pw*1.5,H=ph*1.25;h.style.width=W+'px';h.style.height=H+'px';
-  let html='';const n=coin?1:6;
-  for(let k=0;k<n;k++){const r=(k-(n-1)/2)*2.4;html+=`<div class="bw ${coin?'cn':''} ${k===n-1?'tp':''}" style="width:${pw}px;height:${ph}px;margin-left:${-pw/2}px;transform:rotate(${r}deg)"><img src="${src(S.cur,i)}" width="${coin?pw:bw}" height="${coin?ph:bh}" alt=""></div>`}
-  h.innerHTML=html+GLOVE.replace('class="glove"',`class="glove" width="${W*.95}" height="${W*.95*.8}"`);
+  if(coin){pw=ph=Math.min(sw*.5,200)}else{bh=Math.min(sw*.5,sh*.3,210);bw=bh*it.w/it.h;pw=bh;ph=bw}
+  const W=pw*1.9,H=ph*1.2;h.style.width=W+'px';h.style.height=H+'px';
+  let html='';const n=coin?1:9;
+  for(let k=0;k<n;k++){const r=(k-(n-1)/2)*3.2;html+=`<div class="bw ${coin?'cn':''} ${k===n-1?'tp':''}" style="width:${pw}px;height:${ph}px;margin-left:${-pw/2}px;transform:rotate(${r}deg)"><img src="${src(S.cur,i)}" width="${coin?pw:bw}" height="${coin?ph:bh}" alt=""></div>`}
+  h.innerHTML=html+GLOVE.replace('class="glove"',`class="glove" width="${W*1.05}" height="${W*1.05*.8}"`);
 }
 const parts=[];let raf=0,lastF=0;
 function throwBill(dx=0){
   const it=item(),i=S.den[S.cur],h=$('hand');if(!h.firstChild)renderHand();
   const tp=h.querySelector('.tp');if(tp)tp.animate([{transform:tp.style.transform},{transform:'rotate(14deg) translateY(-12px)'},{transform:tp.style.transform}],{duration:140});
   const r=h.getBoundingClientRect(),coin=it.type==='coin';
-  const w=coin?64:Math.min(190,innerWidth*.42),hh=coin?64:w*it.h/it.w;
+  const w=coin?110:Math.min(320,innerWidth*.72)*(.85+Math.random()*.3),hh=coin?110:w*it.h/it.w;
   const e=document.createElement('img');e.src=src(S.cur,i);e.width=w;e.height=hh;e.alt='';e.style.borderRadius=coin?'50%':'4px';fx.appendChild(e);
   parts.push({e,w,h:hh,x:r.left+r.width/2+(Math.random()-.5)*20,y:r.top+r.height*.25,vx:(Math.random()-.5)*260+dx*1.5,vy:-(innerHeight*(1.05+Math.random()*.45)),
     rz:(Math.random()-.5)*40,land:innerHeight-(10+Math.random()*Math.min(170,innerHeight*.2)),rv:(Math.random()-.5)*(coin?900:260),ph:Math.random()*6.28,fq:2.5+Math.random()*2,vt:90+Math.random()*80,sw:30+Math.random()*50,t:0,coin});
@@ -817,7 +817,7 @@ function renderCtot(bump){const el=$('ctot');el.textContent=fmt(S.cur,ctotV[S.cu
 function clubCount(dx=0){
   const it=item(),c=cur(),now=performance.now();
   combo=(now-lastT<COMBO_MS)?combo+1:1;lastT=now;
-  const n=rm?1:Math.min(5,1+Math.floor(combo/12));
+  const n=rm?1:Math.min(7,2+Math.floor(combo/10));
   ctotV[S.cur]=(ctotV[S.cur]||0)+Math.round(it.v*c.mu)*n;
   const pitch=1+Math.min(combo,120)*.003;
   if(!S.mute&&audio()){
@@ -835,7 +835,7 @@ function landBill(p){
   const e=p.e,cp=$('cpile');cp.appendChild(e);
   const t=`translate3d(${p.x-p.w/2}px,${p.y-p.h/2}px,0) rotate(${p.rz}deg)`;
   e.style.transform=t;if(!rm)e.animate([{transform:t+' scale(1.06)'},{transform:t}],{duration:180,easing:'ease-out'});
-  while(cp.children.length>(rm?30:140))cp.firstChild.remove();
+  while(cp.children.length>(rm?30:110))cp.firstChild.remove();
 }
 function strobe(k,gap){if(rm)return;const el=$('strobe');for(let j=0;j<k;j++)setTimeout(()=>el.animate([{opacity:.85},{opacity:0}],{duration:70}),j*gap)}
 const NEON=['MAKE IT RAIN','钞能力','MONEY TALKS','BALLIN\'','富可敌国'];
