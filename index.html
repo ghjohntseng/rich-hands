@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Rich Hands 是一个解压数钱手游：向上滑动钞票或按金色大按钮来数钱，可切换人民币、美元、欧元、日元和不同面额，每种钱的材质有不同的声效。连击有狂热模式、爆金币和大号数字特效，关卡牌显示下一个成就还差多少钱。深紫色底配金色和青色的成熟手游界面，带顶部资源栏、左右图标栏和底部面额栏，还有霓虹灯光和鼓点的夜店模式，可以手攥一沓钱往空中撒，类似敲木鱼的减压点击小游戏。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Mr+Dafoe&family=Big+Shoulders+Display:wght@300;600&display=swap" rel="stylesheet">
 <style>
 /* tokens: spacing 8/16/24/32 · radius 12/16/24/pill · border 2px gold · icon stroke 2px */
 :root{color-scheme:dark;
@@ -233,6 +233,19 @@ body.club .clubbg{background:radial-gradient(80% 35% at 50% 100%,rgba(255,170,40
 .spark{position:fixed;left:0;top:0;width:4px;height:4px;border-radius:50%;background:#fffbe6;box-shadow:0 0 8px 3px #ffb300,0 0 2px 1px #fff;pointer-events:none;z-index:4}
 .co2{position:fixed;bottom:-20px;width:46vw;height:90vh;z-index:6;pointer-events:none;background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,.35) 45%,transparent 72%);filter:blur(14px);transform-origin:50% 100%;opacity:0}
 .co2.l{left:-12vw}.co2.r{right:-12vw}
+/* neon-tube lettering (club) */
+body.club{--script:'Mr Dafoe','Snell Roundhand','Brush Script MT',cursive;--tube:'Big Shoulders Display','Fredoka',sans-serif}
+body.club .ctot small{font:400 clamp(30px,9vw,44px)/1 var(--script);letter-spacing:0;color:#fff0f7;text-shadow:0 0 2px #fff,0 0 6px #ff3d9a,0 0 14px #ff1f86,0 0 30px #ff0a6c,0 0 52px #ff0a6c;transform:rotate(-5deg);margin:-6px 0 -2px}
+body.club .ctot b{font:300 clamp(56px,17vw,92px)/1 var(--tube);letter-spacing:.04em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:2.2px #d9ffff;filter:drop-shadow(0 0 3px #3ff4ff) drop-shadow(0 0 10px #00d8ff) drop-shadow(0 0 22px #0096ff)}
+body.club .ctot::after{background:radial-gradient(120% 90% at 50% 40%,#0b1260,#050625 70%)}
+body.club .chint{font:400 30px var(--script);color:#fff0f7;text-shadow:0 0 6px #ff3d9a,0 0 16px #ff0a6c,0 0 30px #ff0a6c}
+body.club .combo b{font:600 52px/1 var(--tube);background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#e9ffff;color:#e9ffff;filter:none;text-shadow:0 0 3px #fff,0 0 10px #00d8ff,0 0 24px #00a8ff,0 0 44px #0070ff}
+body.club .combo b em{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#e9ffff}
+body.club .combo #ce{font:400 24px var(--script);color:#fff0f7;text-shadow:0 0 6px #ff3d9a,0 0 14px #ff0a6c}
+.neon{font:400 clamp(56px,17vw,140px)/.9 var(--script,cursive)!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#fff0f7!important;color:#fff0f7!important;filter:none!important;
+ text-shadow:0 0 3px #fff,0 0 10px #ff3d9a,0 0 24px #ff1f86,0 0 48px #ff0a6c,0 0 90px #ff0a6c}
+.neon i{font:600 .62em/1.1 var(--tube,sans-serif)!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#e9ffff!important;color:#e9ffff!important;text-shadow:0 0 3px #fff,0 0 12px #00d8ff,0 0 30px #0096ff}
+
 
 
 @media(prefers-reduced-motion:reduce){.shake{animation:none}.toast{transition:none}body.fever .heat,body.fever .beam{animation:none}}
@@ -269,7 +282,7 @@ body.club .clubbg{background:radial-gradient(80% 35% at 50% 100%,rgba(255,170,40
   </section>
   <nav class="tabs" id="cells"></nav>
 </div>
-<div class="clubbg" aria-hidden="true"><div class="led"></div><div class="lz a"></div><div class="lz b"></div><div class="lz c"></div><div class="lz d"></div><div class="disco"></div><div class="pulse" id="pulse"></div></div><div class="heat" id="heat"></div><div class="fx" id="fx"></div><div class="flash" id="flash"></div><div class="strobe" id="strobe"></div><div class="cui"><button class="cx l" id="cexit">✕ 退出</button><button class="cx r" id="cden"></button><div class="ctot"><small>MAKE IT RAIN</small><b id="ctot">¥0</b></div><div class="chint" id="chint">往上刷 ↑ 撒钱</div><div class="spk l" id="spkl"><svg class="bt" viewBox="0 0 40 120"><path d="M15 2h10v8l3 22q9 8 9 22v60q0 4-4 4H7q-4 0-4-4V54q0-14 9-22l3-22z" fill="#0e1a12" stroke="#d9a531" stroke-width="1.5"/><path d="M14 2h12v26H14z" fill="#e8b23a"/><path d="M5 62h30v28H5z" fill="#f2e6c4"/><path d="M5 66h30M5 86h30" stroke="#b8862b" stroke-width="1"/><text x="20" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="7" fill="#7a5a14">RH</text></svg></div><div class="spk r" id="spkr"><svg class="bt" viewBox="0 0 40 120"><path d="M15 2h10v8l3 22q9 8 9 22v60q0 4-4 4H7q-4 0-4-4V54q0-14 9-22l3-22z" fill="#0e1a12" stroke="#d9a531" stroke-width="1.5"/><path d="M14 2h12v26H14z" fill="#e8b23a"/><path d="M5 62h30v28H5z" fill="#f2e6c4"/><path d="M5 66h30M5 86h30" stroke="#b8862b" stroke-width="1"/><text x="20" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="7" fill="#7a5a14">RH</text></svg></div></div>
+<div class="clubbg" aria-hidden="true"><div class="led"></div><div class="lz a"></div><div class="lz b"></div><div class="lz c"></div><div class="lz d"></div><div class="disco"></div><div class="pulse" id="pulse"></div></div><div class="heat" id="heat"></div><div class="fx" id="fx"></div><div class="flash" id="flash"></div><div class="strobe" id="strobe"></div><div class="cui"><button class="cx l" id="cexit">✕ 退出</button><button class="cx r" id="cden"></button><div class="ctot"><small>Make it Rain</small><b id="ctot">¥0</b></div><div class="chint" id="chint">往上刷 ↑ 撒钱</div><div class="spk l" id="spkl"><svg class="bt" viewBox="0 0 40 120"><path d="M15 2h10v8l3 22q9 8 9 22v60q0 4-4 4H7q-4 0-4-4V54q0-14 9-22l3-22z" fill="#0e1a12" stroke="#d9a531" stroke-width="1.5"/><path d="M14 2h12v26H14z" fill="#e8b23a"/><path d="M5 62h30v28H5z" fill="#f2e6c4"/><path d="M5 66h30M5 86h30" stroke="#b8862b" stroke-width="1"/><text x="20" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="7" fill="#7a5a14">RH</text></svg></div><div class="spk r" id="spkr"><svg class="bt" viewBox="0 0 40 120"><path d="M15 2h10v8l3 22q9 8 9 22v60q0 4-4 4H7q-4 0-4-4V54q0-14 9-22l3-22z" fill="#0e1a12" stroke="#d9a531" stroke-width="1.5"/><path d="M14 2h12v26H14z" fill="#e8b23a"/><path d="M5 62h30v28H5z" fill="#f2e6c4"/><path d="M5 66h30M5 86h30" stroke="#b8862b" stroke-width="1"/><text x="20" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="7" fill="#7a5a14">RH</text></svg></div></div>
 <div class="toast" id="toast"><div class="ck"><svg class="i" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg></div><div><small>成就解锁</small><b id="tn"></b></div></div>
 <div class="sheet cf" id="cf"><div class="dlg" role="dialog" aria-label="重新开始"><h3>重新开始？</h3><p>所有币种的金额、次数和已解锁的成就都会清零，清掉就找不回来了。</p><div class="row"><button id="cfno">取消</button><button class="close" id="cfyes">清零重来</button></div></div></div>
 <div class="sheet" id="sheet">
@@ -874,7 +887,7 @@ function syncSpark(){clearInterval(spkT);spkT=S.club&&!rm?setInterval(sparkTick,
 function co2(tier){if(rm)return;for(const side of ['l','r']){const e=document.createElement('div');e.className='co2 '+side;document.body.appendChild(e);
   e.animate([{transform:'scaleY(.1) scaleX(.5)',opacity:0},{transform:'scaleY(1) scaleX(1)',opacity:.9,offset:.25},{transform:'scaleY(1.1) scaleX(1.3)',opacity:0}],{duration:1400+tier*150,easing:'ease-out'}).onfinish=()=>e.remove()}
   if(!S.mute&&actx){const t=actx.currentTime,src=actx.createBufferSource(),f=filt('bandpass',2500,.4),g=actx.createGain();src.buffer=noiseBuf;src.connect(f);f.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);src.start(t);src.stop(t+1.2)}}
-const NEON=['MAKE IT RAIN','钞能力','MONEY TALKS','BALLIN\'','富可敌国'];
+const NEON=['Make it Rain','Money Talks','Big Spender','Ballin\'','Rich Hands'];
 function clubPop(n,tier){
   strobe(2+tier*2,90);co2(tier);
   const e=document.createElement('div');e.className='neon';e.innerHTML='<span></span><i></i>';
